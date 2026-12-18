@@ -1,0 +1,38 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alerts | Barangay Alert</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/tokens.css" /><link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" /><link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 2 7v6c0 5 4.5 8.5 10 9 5.5-.5 10-4 10-9V7L12 2Z"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg><span>Barangay Alert<small>Mati City, Davao Oriental</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation"><ul>
+      <li><a href="index.html">Home</a></li><li><a href="alerts.html" aria-current="page">Alerts</a></li>
+      <li><a href="centers.html">Evacuation Centers</a></li><li><a href="safety-tips.html">Safety Tips</a></li>
+      <li><a href="alert-form.html">Post Alert</a></li><li><a href="login.html">Log in</a></li>
+    </ul></nav>
+  </div></header>
+  <main class="site-main" id="main"><div class="container">
+    <div class="page-head"><div><h1>Disaster alerts</h1><p>Filter by severity, hazard, or purok. Only verified official alerts should be treated as confirmed instructions.</p></div><a class="btn btn-primary" href="alert-form.html">Post an alert</a></div>
+    <form class="filter-bar" id="alert-filters" role="search">
+      <div class="field"><label for="filter-q">Search</label><input id="filter-q" name="q" type="search" placeholder="Title, description, purok..." /></div>
+      <div class="field"><label for="filter-severity">Severity</label><select id="filter-severity" name="severity"><option value="">All</option><option value="advisory">Advisory</option><option value="watch">Watch</option><option value="warning">Warning</option><option value="evacuate">Evacuate</option></select></div>
+      <div class="field"><label for="filter-hazard">Hazard</label><select id="filter-hazard" name="hazard"><option value="">All</option><option value="typhoon">Typhoon</option><option value="flood">Flood</option><option value="earthquake">Earthquake</option><option value="landslide">Landslide</option><option value="fire">Fire</option><option value="other">Other</option></select></div>
+      <div class="field"><label for="filter-purok">Purok</label><input id="filter-purok" name="purok" type="search" placeholder="e.g. Matiao" /></div>
+      <button class="btn btn-secondary" type="submit">Apply filters</button>
+    </form>
+    <p id="result-summary" class="alert-meta" aria-live="polite"></p>
+    <div class="card-grid" id="alert-list" aria-live="polite"><div class="spinner" role="status" aria-label="Loading alerts"></div></div>
+    <nav class="pagination" id="pagination" aria-label="Alert pages"></nav>
+  </div></main>
+  <footer class="site-footer"><div class="container">Barangay Alert &amp; Evacuation Tracker – demo data only.</div></footer>
+  <script src="js/boot.js"></script>
+</body>
+</html>

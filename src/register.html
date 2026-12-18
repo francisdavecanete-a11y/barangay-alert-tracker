@@ -1,0 +1,37 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register | Barangay Alert</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/tokens.css" /><link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" /><link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 2 7v6c0 5 4.5 8.5 10 9 5.5-.5 10-4 10-9V7L12 2Z"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg><span>Barangay Alert<small>Mati City, Davao Oriental</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation"><ul>
+      <li><a href="index.html">Home</a></li><li><a href="alerts.html">Alerts</a></li>
+      <li><a href="centers.html">Evacuation Centers</a></li><li><a href="safety-tips.html">Safety Tips</a></li>
+      <li><a href="alert-form.html">Post Alert</a></li><li><a href="login.html">Log in</a></li>
+    </ul></nav>
+  </div></header>
+  <main class="site-main" id="main"><div class="container auth-layout">
+    <div class="page-head"><div><h1>Register</h1><p>Create a resident account. Official accounts are issued by the MDRRMO.</p></div></div>
+    <form class="card" id="register-form" novalidate>
+      <div class="field"><label for="reg-name">Full name</label><input id="reg-name" name="full_name" autocomplete="name" required minlength="2" aria-describedby="reg-name-error" /><span class="field-error" id="reg-name-error" role="alert"></span></div>
+      <div class="field"><label for="reg-email">Email</label><input id="reg-email" name="email" type="email" autocomplete="email" required aria-describedby="reg-email-error" /><span class="field-error" id="reg-email-error" role="alert"></span></div>
+      <div class="field"><label for="reg-password">Password</label><input id="reg-password" name="password" type="password" autocomplete="new-password" required minlength="8" aria-describedby="reg-password-error" /><span class="field-error" id="reg-password-error" role="alert"></span></div>
+      <p class="field-hint">New accounts are residents. Residents can post unverified reports and their own check-ins.</p>
+
+      <div class="field"><label for="reg-purok">Purok / area</label><input id="reg-purok" name="purok" placeholder="e.g. Purok 2, Barangay Matiao" aria-describedby="reg-purok-error" /><span class="field-error" id="reg-purok-error" role="alert"></span></div>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">Create account</button><a class="btn btn-secondary" href="login.html">Back to login</a></div>
+      <p id="register-status" role="status" aria-live="polite"></p>
+    </form>
+  </div></main>
+  <footer class="site-footer"><div class="container">Barangay Alert &amp; Evacuation Tracker – demo data only.</div></footer>
+  <script src="js/boot.js"></script>
+</body>
+</html>

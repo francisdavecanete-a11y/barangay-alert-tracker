@@ -1,0 +1,43 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Evacuation Centers | Barangay Alert</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/tokens.css" /><link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" /><link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"><div class="container header-inner">
+    <a class="brand" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 2 7v6c0 5 4.5 8.5 10 9 5.5-.5 10-4 10-9V7L12 2Z"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg><span>Barangay Alert<small>Mati City, Davao Oriental</small></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation"><ul>
+      <li><a href="index.html">Home</a></li><li><a href="alerts.html">Alerts</a></li>
+      <li><a href="centers.html" aria-current="page">Evacuation Centers</a></li><li><a href="safety-tips.html">Safety Tips</a></li>
+      <li><a href="alert-form.html">Post Alert</a></li><li><a href="login.html">Log in</a></li>
+    </ul></nav>
+  </div></header>
+  <main class="site-main" id="main"><div class="container">
+    <div class="page-head"><div><h1>Evacuation centers</h1><p>Live capacity for Mati City evacuation sites. Call ahead when possible — capacity can change quickly.</p></div></div>
+    <form class="filter-bar" id="center-filters" role="search">
+      <div class="field"><label for="center-purok">Filter by purok</label><input id="center-purok" name="purok" type="search" placeholder="e.g. Dahican" /></div>
+      <button class="btn btn-secondary" type="submit">Apply</button>
+    </form>
+    <div class="card-grid" id="center-list" aria-live="polite"><div class="spinner" role="status" aria-label="Loading centers"></div></div>
+    <section class="section" aria-labelledby="checkin-title">
+      <h2 id="checkin-title">“I'm safe” check-in</h2>
+      <p>Tell family and officials your status. Your check-in is linked to your logged-in account.</p>
+      <form class="card" id="checkin-form" novalidate>
+        <div class="field"><label for="checkin-status">Status <span aria-hidden="true">*</span></label><select id="checkin-status" name="status" required aria-describedby="checkin-status-error"><option value="">Select...</option><option value="safe">Safe</option><option value="needs_help">Needs help</option><option value="evacuated">Evacuated</option></select><span class="field-error" id="checkin-status-error" role="alert"></span></div>
+        <div class="field"><label for="checkin-center">Center (optional if evacuated)</label><select id="checkin-center" name="center_id"><option value="">None</option></select></div>
+        <div class="field"><label for="checkin-note">Note (optional)</label><textarea id="checkin-note" name="note" maxlength="280" placeholder="e.g. Family of 4, all safe at home in Purok 2."></textarea></div>
+        <button class="btn btn-primary" type="submit">Submit check-in</button>
+        <p id="checkin-status-msg" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </div></main>
+  <footer class="site-footer"><div class="container">Barangay Alert &amp; Evacuation Tracker – demo data only.</div></footer>
+  <script src="js/boot.js"></script>
+</body>
+</html>
