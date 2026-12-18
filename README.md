@@ -37,3 +37,9 @@ Notes:
 
 ## Security note
 Activity 6 uses SQLite, bcrypt hashes, JWT, and ownership/role checks. This is still a course demo: use HTTPS, a strong `JWT_SECRET`, rate limiting, and proper input validation in production.
+
+
+
+Francis Dave Canete
+Crischan Jade Cabanig
+Alingalan
