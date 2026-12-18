@@ -1,0 +1,102 @@
+﻿@officialToken = PASTE_JWT_FROM_OFFICIAL_LOGIN
+@residentToken = PASTE_JWT_FROM_RESIDENT_LOGIN
+
+### Health / static
+GET http://localhost:3000/
+
+### Register - success
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{"full_name":"Test Resident","email":"test3@example.com","password":"Test12345","purok":"Purok 1, Barangay Central"}
+
+### Register - validation failure
+POST http://localhost:3000/api/auth/register
+Content-Type: application/json
+
+{"full_name":"T","email":"bad","password":"short","purok":""}
+
+### Login - success (official)
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{"email":"official@mati.gov.ph","password":"Official123!"}
+
+### Login - failure (generic)
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{"email":"nobody@example.com","password":"wrongpassword"}
+
+### Alerts - list with filters
+GET http://localhost:3000/api/alerts?severity=warning&hazard=flood&q=Matiao&page=1&limit=5
+
+### Alerts - detail 200 / 404
+GET http://localhost:3000/api/alerts/1
+GET http://localhost:3000/api/alerts/999
+
+### Alerts - create 201 (official verified)
+POST http://localhost:3000/api/alerts
+Content-Type: application/json
+Authorization: Bearer {{officialToken}}
+
+{"title":"Test earthquake advisory","description":"Demo only - practice posting an alert for testing.","hazard_type":"earthquake","severity":"advisory","affected_purok":"Purok 1, Barangay Central"}
+
+### Alerts - create validation failure 400
+POST http://localhost:3000/api/alerts
+Content-Type: application/json
+Authorization: Bearer {{residentToken}}
+
+{"title":"x","description":"y","hazard_type":"","severity":"","affected_purok":""}
+
+### Alerts - update 200 / 404
+PUT http://localhost:3000/api/alerts/1
+Content-Type: application/json
+Authorization: Bearer {{officialToken}}
+
+{"title":"Updated Matiao flood warning","description":"Updated description for demo testing purposes.","hazard_type":"flood","severity":"evacuate","affected_purok":"Purok 2, Barangay Matiao","status":"active"}
+
+### Alerts - verify (official)
+PATCH http://localhost:3000/api/alerts/3/verify
+Content-Type: application/json
+Authorization: Bearer {{officialToken}}
+
+{"verified":true}
+
+### Alerts - delete 204
+DELETE http://localhost:3000/api/alerts/4
+Authorization: Bearer {{officialToken}}
+
+### Centers - list / filter
+GET http://localhost:3000/api/centers
+GET http://localhost:3000/api/centers?purok=Dahican
+
+### Centers - create 201 / validation 400
+POST http://localhost:3000/api/centers
+Content-Type: application/json
+Authorization: Bearer {{officialToken}}
+
+{"name":"Test Evacuation Center","address_purok":"Purok 4, Barangay Sasa","capacity":100,"current_occupants":10,"contact_number":"0917-000-1111","relief_fund_php":25000,"status_note":"Open"}
+
+### Centers - update 200 / 404
+PUT http://localhost:3000/api/centers/1
+Content-Type: application/json
+Authorization: Bearer {{officialToken}}
+
+{"name":"Mati City National High School Gym","address_purok":"Purok 3, Barangay Central","capacity":250,"current_occupants":85,"contact_number":"0917-123-4567","relief_fund_php":150000,"status_note":"Open"}
+
+### Check-ins - list / create 201 / validation 400
+GET http://localhost:3000/api/checkins
+Authorization: Bearer {{residentToken}}
+POST http://localhost:3000/api/checkins
+Content-Type: application/json
+Authorization: Bearer {{residentToken}}
+
+{"status":"safe","note":"All safe at home in Purok 2, Matiao."}
+
+### Check-ins - delete 204
+DELETE http://localhost:3000/api/checkins/3
+Authorization: Bearer {{officialToken}}
+
+### Unknown endpoint - 404
+GET http://localhost:3000/api/does-not-exist

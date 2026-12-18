@@ -1,0 +1,93 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Barangay Alert & Evacuation Tracker - verified disaster alerts and evacuation capacity for Mati City, Davao Oriental." />
+  <title>Barangay Alert &amp; Evacuation Tracker</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Barangay Alert home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 2 7v6c0 5 4.5 8.5 10 9 5.5-.5 10-4 10-9V7L12 2Z"/><path d="M12 8v5"/><path d="M12 16h.01"/></svg>
+        <span>Barangay Alert<small>Mati City, Davao Oriental</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        Menu
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="alerts.html">Alerts</a></li>
+          <li><a href="centers.html">Evacuation Centers</a></li>
+          <li><a href="safety-tips.html">Safety Tips</a></li>
+          <li><a href="alert-form.html">Post Alert</a></li>
+          <li><a href="login.html">Log in</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main" id="main">
+    <div class="container">
+      <section class="hero">
+        <div>
+          <h1>Verified alerts. Open centers. Safer neighborhoods.</h1>
+          <p>When typhoons, floods, or earthquakes hit Mati City, officials post official warnings here and residents can see which evacuation centers still have space — all in one calm, fast, mobile-friendly place.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="alerts.html">View active alerts
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </a>
+            <a class="btn btn-secondary" href="centers.html">Find an open center</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-labelledby="quick-title">
+          <h2 id="quick-title">Emergency snapshot</h2>
+          <ul>
+            <li>Alerts from barangay officials are <strong>auto-verified</strong>.</li>
+            <li>Community reports stay <strong>unverified</strong> until checked.</li>
+            <li>Capacity bars show Available, Filling up, or Full.</li>
+            <li>Works offline-friendly: system fonts, no CDN assets.</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section class="section" aria-labelledby="stats-title">
+        <div class="section-head">
+          <div><h2 id="stats-title">Current status</h2><p>Live sample data from the Mati City demo dataset.</p></div>
+          <a href="alerts.html">See all alerts</a>
+        </div>
+        <div class="stats-grid" id="stats-grid">
+          <div class="card stat"><div class="stat-value">3</div><div class="stat-label">Active alerts</div></div>
+          <div class="card stat"><div class="stat-value">2</div><div class="stat-label">Verified alerts</div></div>
+          <div class="card stat"><div class="stat-value">3</div><div class="stat-label">Evacuation centers</div></div>
+          <div class="card stat"><div class="stat-value">550</div><div class="stat-label">Total capacity</div></div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="latest-title">
+        <div class="section-head">
+          <div><h2 id="latest-title">Latest alerts</h2><p>Most recent official and community reports.</p></div>
+          <a class="btn btn-secondary btn-sm" href="alert-form.html">Post a report</a>
+        </div>
+        <div class="card-grid" id="latest-alerts" aria-live="polite">
+          <div class="spinner" role="status" aria-label="Loading alerts"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Course project for ITPFE 1 – Davao Oriental State University. Demo data only — call real emergency hotlines during an actual disaster.</div>
+  </footer>
+  <script src="js/boot.js"></script>
+</body>
+</html>
